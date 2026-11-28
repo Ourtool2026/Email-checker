@@ -35,6 +35,8 @@ export const pageIds = [
   "app-homes",
   "app-tenancies",
   "app-score",
+  "score-radar",
+  "score-directory",
   "app-notifications",
   "appcontrol",
   "automations",

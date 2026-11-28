@@ -68,7 +68,7 @@ the start page chosen under **Customize → Start page**; old links such as
 | Places | `/hostels`, `/landlords`, `/listings`, `/map` |
 | Trust & safety | `/cases`, `/reports`, `/alerts`, `/rules`, `/law`, `/approvals`, `/privacy`, `/audit` |
 | Growth & business | `/levels`, `/campaigns`, `/templates`, `/partners`, `/plans` |
-| User app | `/app`, `/app-rules`, `/app-features`, `/app-homes`, `/app-tenancies`, `/app-score`, `/app-notifications` |
+| User app | `/app`, `/app-rules`, `/app-features`, `/app-homes`, `/app-tenancies`, `/app-score`, `/score-radar`, `/score-directory`, `/app-notifications` |
 | Platform | `/appcontrol`, `/automations`, `/reportbuilder`, `/experiments`, `/integrations`, `/status`, `/content`, `/support`, `/team`, `/settings` |
 
 ## Where things live
@@ -97,6 +97,16 @@ with its rule number), feature switches and rollouts, maintenance and versions, 
 channels, and the work only staff can do (ownership proofs, QR stickers, reported listings,
 payment corrections, score entries, recommendations). Rule, feature and notification changes are
 drafts until **Review and publish**, which versions them and records who published what.
+
+## Living Score radar and directory
+
+**Score directory** lists every verified tenant's Living Score with its band, this month's change
+and 12-month trend. **Score radar** finds the people whose score is at risk and why: rent stress,
+a falling score, a landlord who hasn't confirmed a payment, a thin network, a home where several
+people slip at once, an invitation from a suspended account, contested entries, or points that may
+be inflated. Each signal suggests what to do (reminder, extra grace days, hold penalties, ask the
+landlord, review an entry, freeze points, open a case, watch list), and every action is recorded
+with its result, so the radar also shows which actions work.
 
 ## Admin access and View as
 

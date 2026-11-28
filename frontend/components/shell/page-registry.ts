@@ -4,6 +4,8 @@ import { AppNotificationsPage } from "@/components/pages/app-notifications-page"
 import { AppOverviewPage } from "@/components/pages/app-overview-page"
 import { AppRulesPage } from "@/components/pages/app-rules-page"
 import { AppScorePage } from "@/components/pages/app-score-page"
+import { ScoreDirectoryPage } from "@/components/pages/score-directory-page"
+import { ScoreRadarPage } from "@/components/pages/score-radar-page"
 import { AppTenanciesPage } from "@/components/pages/app-tenancies-page"
 import { AlertsPage } from "@/components/pages/alerts-page"
 import { AnalyticsPage } from "@/components/pages/analytics-page"
@@ -52,6 +54,8 @@ export const pageComponents: Record<string, any> = {
   "app-homes": AppHomesPage,
   "app-tenancies": AppTenanciesPage,
   "app-score": AppScorePage,
+  "score-radar": ScoreRadarPage,
+  "score-directory": ScoreDirectoryPage,
   "app-notifications": AppNotificationsPage,
   calendar: CalendarPage,
   announcements: AnnouncementsPage,

@@ -1,4 +1,6 @@
 import {
+  BookUserIcon,
+  RadarIcon,
   BellRingIcon,
   BookOpenIcon,
   DoorOpenIcon,
@@ -60,6 +62,7 @@ import {
   verifications,
 } from "@/lib/data/core"
 import { pendingChanges } from "@/lib/app-config"
+import { allViews } from "@/lib/living-score"
 import {
   appUnits,
   ownershipProofs,
@@ -233,6 +236,14 @@ export const navGroups: any[] = [
         "Living Score",
         () => scoreLedger.filter((t) => t.contested && !t.removed).length,
       ],
+      [
+        "score-radar",
+        RadarIcon,
+        "Score radar",
+        () => allViews().filter((v) => v.risk.level === "high").length,
+        "danger",
+      ],
+      ["score-directory", BookUserIcon, "Score directory"],
       ["app-notifications", BellRingIcon, "App notifications"],
     ],
   ],

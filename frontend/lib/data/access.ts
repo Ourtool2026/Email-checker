@@ -42,6 +42,7 @@ export const departments: Department[] = [
       "settings",
       "app",
       "app-rules",
+      "score-radar",
     ],
   },
   {
@@ -62,6 +63,8 @@ export const departments: Department[] = [
       "stays",
       "app-score",
       "app-tenancies",
+      "score-radar",
+      "score-directory",
     ],
   },
   {
@@ -82,6 +85,8 @@ export const departments: Department[] = [
       "app",
       "app-homes",
       "app-tenancies",
+      "score-radar",
+      "score-directory",
     ],
   },
   {
@@ -98,6 +103,7 @@ export const departments: Department[] = [
       "levels",
       "experiments",
       "app-notifications",
+      "score-directory",
     ],
   },
   {
@@ -141,6 +147,7 @@ export const roles: Role[] = [
       "reveal_details",
       "approve_id",
       "suspend",
+      "score_actions",
       "view_as",
       "manage_admins",
     ],
@@ -150,7 +157,13 @@ export const roles: Role[] = [
     id: "ops-lead",
     name: "Operations lead",
     base: "lead",
-    rights: ["reveal_details", "approve_listing", "view_as", "manage_admins"],
+    rights: [
+      "reveal_details",
+      "approve_listing",
+      "score_actions",
+      "view_as",
+      "manage_admins",
+    ],
     custom: true,
   },
   {
@@ -178,7 +191,7 @@ export const roles: Role[] = [
     id: "ts",
     name: "Trust & safety",
     base: "member",
-    rights: ["reveal_details", "approve_id"],
+    rights: ["reveal_details", "approve_id", "score_actions"],
     custom: true,
   },
   {
@@ -192,7 +205,7 @@ export const roles: Role[] = [
     id: "support",
     name: "Support",
     base: "member",
-    rights: ["reveal_details"],
+    rights: ["reveal_details", "score_actions"],
     custom: true,
   },
   {

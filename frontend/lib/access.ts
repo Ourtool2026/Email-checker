@@ -26,6 +26,7 @@ export type Right =
   | "change_plan"
   | "send_campaign"
   | "app_control"
+  | "score_actions"
   | "release_data"
   | "manage_admins"
   | "view_as"
@@ -101,6 +102,7 @@ export const RIGHTS: { id: Right; label: string }[] = [
   { id: "change_plan", label: "Change plans" },
   { id: "send_campaign", label: "Send campaigns" },
   { id: "app_control", label: "App control and feature switches" },
+  { id: "score_actions", label: "Act on Living Scores" },
   { id: "release_data", label: "Release data to police" },
   { id: "manage_admins", label: "Manage admins" },
   { id: "view_as", label: "View as" },

@@ -10,6 +10,7 @@ import {
   CircleCheckIcon,
   DownloadIcon,
   EllipsisIcon,
+  GaugeIcon,
   FlagIcon,
   GraduationCapIcon,
   HistoryIcon,
@@ -59,6 +60,9 @@ import {
   reports,
 } from "@/lib/data/core"
 import { formatLivingId, userTypes } from "@/lib/format"
+import { scoreProfiles } from "@/lib/data/score"
+import { scoreAt } from "@/lib/living-score"
+import { openScore } from "@/components/score/ui"
 import { copyText, logAudit, refresh } from "@/lib/store"
 import { cn } from "@/lib/utils"
 
@@ -89,6 +93,7 @@ export function UserDrawer({
     return null
   }
   const s = r.hostel && getHostel(r.hostel)
+  const score = scoreProfiles.find((p) => p.uid === r.id)
   const m = reports.filter((B) => B.uid === r.id)
   const f = userStatus[r.status]
   const h = (B?, y?, W?) => {
@@ -134,6 +139,22 @@ export function UserDrawer({
                 {r.level}
               </Tag>
               <Tag icon={SmartphoneIcon}>{r.device}</Tag>
+              {score && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose()
+                    nav.go("score-directory")
+                    openScore(r.id)
+                  }}
+                  className="rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+                >
+                  <Tag icon={GaugeIcon} className="hover:bg-muted">
+                    {"Living Score "}
+                    {scoreAt(score)}
+                  </Tag>
+                </button>
+              )}
             </div>
           </div>
         </div>

@@ -59,6 +59,23 @@ fonts via `@fontsource-variable/*` (Inter, Rubik, Geist Mono).
 - Staff actions on user records (unpublish, approve proofs, correct a payment, remove a score entry
   or a recommendation) take a reason and write the Audit log; flat changes also emit `flat.status`.
 
+## Living Score directory and radar
+
+- Pages `score-radar` (risk queue, network, integrity, actions taken, signal rules) and
+  `score-directory` (everyone scored, bands, trends, export). Both mount `ScoreLayer`
+  (`components/score/score-sheet.tsx`: the profile side panel with signals, network graph, history,
+  actions, plus the action dialog); open it with `openScore(uid)` / `openAction(uid, action)`
+  (`components/score/ui.ts`), also from the user drawer's Living Score tag.
+- Data: `lib/data/score.ts` (one profile per verified tenant: confirmed events, landlord, home,
+  who invited them, integrity flags; HQ actions in `interventions`; `signalSettings`). Logic:
+  `lib/living-score.ts`. Points are never stored: `scoreAt` reads the live values in Rules & limits,
+  so publishing a points change moves every score. Penalties held, removed or frozen don't count.
+- Signals (`signalsOf`) set a risk level (`riskOf`) and suggest actions (`ACTIONS`); an active action
+  that `handles` a signal marks it "In hand" and lowers the risk. `takeAction` / `endAction` change
+  the profile, write `interventions` and the Audit log, and open Cases where asked.
+- Actions need the "Act on Living Scores" right (`score_actions`); use `ActionButton`, `RowMenu` or
+  `useGuard` so locks and View as apply.
+
 ## Rules
 
 - **Tokens only.** No hex colours in components; semantic classes (`bg-card`, `bg-surface`,

@@ -293,6 +293,19 @@ export const rules: RuleParam[] = [
     "points",
     { min: 0, max: 100 }
   ),
+  p(
+    "score_ontime",
+    "R8.3",
+    "Living Score",
+    "Rent month paid on time",
+    2,
+    "points",
+    {
+      min: 0,
+      max: 10,
+      hint: "The spec says paying on time raises the score but gives no number; this is the value the app uses.",
+    }
+  ),
   p("score_late", "R8.3", "Living Score", "Late rent", -3, "points", {
     min: -20,
     max: 0,
@@ -1138,7 +1151,7 @@ export const scoreLedger: any[] = [
     who: "Nusrat Jahan",
     lid: "482915",
     event: "Rent paid on time · Nov",
-    points: 0,
+    points: 2,
     when: "Today",
     source: "App",
     removed: false,
