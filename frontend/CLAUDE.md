@@ -43,6 +43,22 @@ fonts via `@fontsource-variable/*` (Inter, Rubik, Geist Mono).
   read-only labels (Export, Copy, Open, View…) stay usable (`SAFE` in access-context).
 - The browser only shapes the screen; a backend must enforce the same rules on every route.
 
+## User app (the MyStay ID tenant and landlord app)
+
+- Sidebar group **User app**: `app` (overview of the 14 journeys and HQ work), `app-rules` (every
+  numbered rule from the app spec with a value: fees, limits, timers, Living Score points),
+  `app-features` (feature switches per role with rollout %, kill switches, maintenance, versions,
+  defaults), `app-homes` (units, ownership proofs, QR stickers), `app-tenancies` (requests and
+  visits, agreements and the template, rent and deposits, recommendations), `app-score` (score
+  events, ID lookups, points), `app-notifications` (event × push/SMS/email).
+- Data: `lib/data/app.ts`. Config values keep `live` and `draft`; pages edit drafts and
+  `PublishBar` (`components/app/publish-bar.tsx`) publishes through `lib/app-config.ts`
+  (`pendingChanges`, `publishAppConfig`, `discardAppDrafts`, `liveConfig`): version + 1, history,
+  Audit log, and `app.config` on the test-lab bus. A backend would serve `liveConfig()` as
+  `GET /v1/app/config`. Publishing needs the App control right.
+- Staff actions on user records (unpublish, approve proofs, correct a payment, remove a score entry
+  or a recommendation) take a reason and write the Audit log; flat changes also emit `flat.status`.
+
 ## Rules
 
 - **Tokens only.** No hex colours in components; semantic classes (`bg-card`, `bg-surface`,

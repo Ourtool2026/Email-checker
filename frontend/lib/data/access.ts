@@ -40,6 +40,8 @@ export const departments: Department[] = [
       "audit",
       "team",
       "settings",
+      "app",
+      "app-rules",
     ],
   },
   {
@@ -58,6 +60,8 @@ export const departments: Department[] = [
       "privacy",
       "users",
       "stays",
+      "app-score",
+      "app-tenancies",
     ],
   },
   {
@@ -75,6 +79,9 @@ export const departments: Department[] = [
       "content",
       "users",
       "stays",
+      "app",
+      "app-homes",
+      "app-tenancies",
     ],
   },
   {
@@ -90,6 +97,7 @@ export const departments: Department[] = [
       "partners",
       "levels",
       "experiments",
+      "app-notifications",
     ],
   },
   {
@@ -114,6 +122,10 @@ export const departments: Department[] = [
       "status",
       "reportbuilder",
       "experiments",
+      "app",
+      "app-rules",
+      "app-features",
+      "app-notifications",
     ],
   },
 ]

@@ -68,6 +68,7 @@ the start page chosen under **Customize → Start page**; old links such as
 | Places | `/hostels`, `/landlords`, `/listings`, `/map` |
 | Trust & safety | `/cases`, `/reports`, `/alerts`, `/rules`, `/law`, `/approvals`, `/privacy`, `/audit` |
 | Growth & business | `/levels`, `/campaigns`, `/templates`, `/partners`, `/plans` |
+| User app | `/app`, `/app-rules`, `/app-features`, `/app-homes`, `/app-tenancies`, `/app-score`, `/app-notifications` |
 | Platform | `/appcontrol`, `/automations`, `/reportbuilder`, `/experiments`, `/integrations`, `/status`, `/content`, `/support`, `/team`, `/settings` |
 
 ## Where things live
@@ -88,6 +89,14 @@ lib/data/                   sample data; lib/store.ts refresh() re-renders after
 lib/access.ts               who can open which page and do what (departments, roles, rights, View as)
 lib/lab.ts                  optional cross-tab "test lab" bus shared with the MyStay ID app prototype
 ```
+
+## Controlling the user app
+
+The **User app** section runs the MyStay ID tenant and landlord app: its rules and limits (each
+with its rule number), feature switches and rollouts, maintenance and versions, notification
+channels, and the work only staff can do (ownership proofs, QR stickers, reported listings,
+payment corrections, score entries, recommendations). Rule, feature and notification changes are
+drafts until **Review and publish**, which versions them and records who published what.
 
 ## Admin access and View as
 

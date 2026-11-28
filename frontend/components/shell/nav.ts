@@ -1,5 +1,12 @@
 import {
+  BellRingIcon,
   BookOpenIcon,
+  DoorOpenIcon,
+  FileSignatureIcon,
+  GaugeIcon,
+  LayoutGridIcon,
+  SlidersHorizontalIcon,
+  SmartphoneIcon,
   BriefcaseIcon,
   Building2Icon,
   CalendarIcon,
@@ -52,6 +59,14 @@ import {
   supportTickets,
   verifications,
 } from "@/lib/data/core"
+import { pendingChanges } from "@/lib/app-config"
+import {
+  appUnits,
+  ownershipProofs,
+  recommendations,
+  rentRecords,
+  scoreLedger,
+} from "@/lib/data/app"
 import { TODAY, rollouts, spendRequests, tasks } from "@/lib/data/teams"
 
 const countWhere = (t?, a?) => t.filter(a).length
@@ -181,6 +196,44 @@ export const navGroups: any[] = [
       ["templates", FileTextIcon, "Message templates"],
       ["partners", HandshakeIcon, "Partners"],
       ["plans", CreditCardIcon, "Plans & billing"],
+    ],
+  ],
+  [
+    "User app",
+    [
+      [
+        "app",
+        SmartphoneIcon,
+        "App overview",
+        () => pendingChanges().length,
+        "warning",
+      ],
+      ["app-rules", SlidersHorizontalIcon, "Rules & limits"],
+      ["app-features", LayoutGridIcon, "Features & screens"],
+      [
+        "app-homes",
+        DoorOpenIcon,
+        "Flats & buildings",
+        () =>
+          ownershipProofs.filter((t) => !t.done).length +
+          appUnits.filter((t) => t.reported).length,
+      ],
+      [
+        "app-tenancies",
+        FileSignatureIcon,
+        "Tenancies",
+        () =>
+          rentRecords.filter((t) => t.status === "Something's wrong").length +
+          recommendations.filter((t) => t.disputed && !t.removed).length,
+        "danger",
+      ],
+      [
+        "app-score",
+        GaugeIcon,
+        "Living Score",
+        () => scoreLedger.filter((t) => t.contested && !t.removed).length,
+      ],
+      ["app-notifications", BellRingIcon, "App notifications"],
     ],
   ],
   [

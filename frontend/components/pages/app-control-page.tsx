@@ -370,7 +370,8 @@ export function AppControlPage() {
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {o.areas.map((n) => (
-                  <ActionButton right="app_control"
+                  <ActionButton
+                    right="app_control"
                     onClick={() => {
                       n[1] = !n[1]
                       if (n[1]) {

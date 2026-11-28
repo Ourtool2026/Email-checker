@@ -76,6 +76,8 @@ function rightForAction(page: PageId, label: string): Right | null {
   )
     return "change_plan"
   if (page === "appcontrol") return "app_control"
+  if (/publish|discard changes/i.test(label)) return "app_control"
+  if (page === "app-rules" || page === "app-features") return "app_control"
   if (page === "team" && /invite|role|remove|deactivate|end/i.test(label))
     return "manage_admins"
   return null

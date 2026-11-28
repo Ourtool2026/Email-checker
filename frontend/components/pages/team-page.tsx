@@ -47,6 +47,7 @@ import {
   roleOf,
   type Admin,
 } from "@/lib/access"
+import { pageIds } from "@/lib/routes"
 import { logAudit, refresh } from "@/lib/store"
 
 const BASE_TONE: Record<string, Tone> = {
@@ -168,7 +169,9 @@ function People() {
                     )}
                   </div>
                 </TableCell>
-                <TableCell className="tabular-nums">{pages} of 39</TableCell>
+                <TableCell className="tabular-nums">
+                  {pages} of {pageIds.length}
+                </TableCell>
                 <TableCell>
                   {a.status === "invited" ? (
                     <Badge tone="warning">Invited</Badge>

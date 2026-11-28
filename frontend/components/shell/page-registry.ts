@@ -1,3 +1,10 @@
+import { AppFeaturesPage } from "@/components/pages/app-features-page"
+import { AppHomesPage } from "@/components/pages/app-homes-page"
+import { AppNotificationsPage } from "@/components/pages/app-notifications-page"
+import { AppOverviewPage } from "@/components/pages/app-overview-page"
+import { AppRulesPage } from "@/components/pages/app-rules-page"
+import { AppScorePage } from "@/components/pages/app-score-page"
+import { AppTenanciesPage } from "@/components/pages/app-tenancies-page"
 import { AlertsPage } from "@/components/pages/alerts-page"
 import { AnalyticsPage } from "@/components/pages/analytics-page"
 import { AnnouncementsPage } from "@/components/pages/announcements-page"
@@ -39,6 +46,13 @@ import { VerifyPage } from "@/components/pages/verify-page"
 import { WorkPage } from "@/components/pages/work-page"
 
 export const pageComponents: Record<string, any> = {
+  app: AppOverviewPage,
+  "app-rules": AppRulesPage,
+  "app-features": AppFeaturesPage,
+  "app-homes": AppHomesPage,
+  "app-tenancies": AppTenanciesPage,
+  "app-score": AppScorePage,
+  "app-notifications": AppNotificationsPage,
   calendar: CalendarPage,
   announcements: AnnouncementsPage,
   map: MapPage,
