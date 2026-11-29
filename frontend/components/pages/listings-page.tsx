@@ -9,12 +9,21 @@ import {
   EyeIcon,
   FlameIcon,
   ImageIcon,
+  ImagesIcon,
   ReceiptIcon,
   TriangleAlertIcon,
   Undo2Icon,
   XIcon,
 } from "lucide-react"
 import { FreshnessCard } from "@/components/pages/landlords-page"
+import {
+  PhotoReview,
+  galleryOf,
+  missingShots,
+  photoSummary,
+  toReview,
+} from "@/components/listings/photo-review"
+import { useConfirm } from "@/components/kit/confirm"
 import { PageHeader } from "@/components/shared/page-header"
 import { Badge } from "@/components/hq/badge"
 import { Button } from "@/components/hq/button"
@@ -28,6 +37,11 @@ import { cn } from "@/lib/utils"
 
 export function ListingsPage({ nav }: { nav?: any }) {
   const [a, e] = useState({})
+  const [viewing, setViewing] = useState<{
+    listing: any
+    start: number
+  } | null>(null)
+  const confirm = useConfirm()
   const r = listingReviews.filter((n) => !n.done)
   const i: any[] = [
     ["photos", "Real photos, no stock images", ImageIcon],
@@ -66,6 +80,47 @@ export function ListingsPage({ nav }: { nav?: any }) {
         : "Owner is told what to fix"
     )
   }
+  const photosDone = (n: any, flagged: any[]) => {
+    setViewing(null)
+    const s = photoSummary(n)
+    const missing = missingShots(n)
+    n.checks.photos = flagged.length === 0
+    if (missing.some((m) => m.kind === "exit")) n.checks.fire = false
+    const lines = [
+      ...flagged.map(
+        (p) =>
+          `photo ${galleryOf(n).indexOf(p) + 1} (${p.caption}): ${p.reason.toLowerCase()}${p.note ? `, ${p.note}` : ""}`
+      ),
+      ...missing.map((m) => `add a photo of: ${m.label.toLowerCase()}`),
+    ]
+    if (lines.length) e({ ...a, [n.id]: `Photos: ${lines.join("; ")}` })
+    logAudit(
+      "Reviewed listing photos",
+      n.title,
+      `${s.checked - flagged.filter((p) => p.isNew).length} fine, ${flagged.length} flagged${missing.length ? `, missing ${missing.map((m) => m.label.toLowerCase()).join(", ")}` : ""}`
+    )
+    refresh()
+    toast(
+      flagged.length
+        ? `${flagged.length} photo${flagged.length === 1 ? "" : "s"} flagged. The note to the owner lists them.`
+        : `Photos checked: ${s.checked} of ${s.fresh}`,
+      ImagesIcon
+    )
+  }
+  const approve = async (n: any) => {
+    const left = toReview(n).length
+    if (left) {
+      const ok = await confirm({
+        title: `${left} photo${left === 1 ? " hasn't" : "s haven't"} been checked`,
+        description: `${n.title} goes live in the app with every photo. Approve without looking at ${left === 1 ? "it" : "them"}?`,
+        confirmLabel: "Approve anyway",
+        tone: "warning",
+        icon: ImagesIcon,
+      })
+      if (!ok) return
+    }
+    o(n, "approved")
+  }
   return (
     <>
       <PageHeader
@@ -82,16 +137,39 @@ export function ListingsPage({ nav }: { nav?: any }) {
           const l = n.hid && getHostel(n.hid)
           const d = n.uid && getUser(n.uid)
           const u = i.filter((s) => !n.checks[s[0]])
+          const gallery = galleryOf(n)
+          const ps = photoSummary(n)
           return (
             <article
               className="flex flex-col overflow-hidden rounded-2xl border bg-card shadow-card sm:flex-row"
               key={n.id}
             >
-              <img
-                src={n.photo}
-                alt=""
-                className="h-40 w-full object-cover sm:h-auto sm:w-44"
-              />
+              <button
+                type="button"
+                onClick={() => setViewing({ listing: n, start: 0 })}
+                aria-label={`View all ${gallery.length} photos of ${n.title}`}
+                className="group relative h-40 w-full shrink-0 overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-ring/40 sm:h-auto sm:w-44"
+              >
+                <img
+                  src={gallery[0].src}
+                  alt=""
+                  className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none"
+                />
+                <span className="absolute inset-x-2 bottom-2 flex items-center gap-1">
+                  {gallery.slice(1, 4).map((p) => (
+                    <img
+                      key={p.id}
+                      src={p.src}
+                      alt=""
+                      className="size-8 rounded-md border-2 border-card object-cover shadow-card"
+                    />
+                  ))}
+                  <span className="ml-auto flex items-center gap-1 rounded-md bg-card/90 px-1.5 py-0.5 text-[12px] font-medium text-foreground tabular-nums shadow-card">
+                    <ImagesIcon className="size-3.5" />
+                    {gallery.length}
+                  </span>
+                </span>
+              </button>
               <div className="grid flex-1 gap-3 p-4">
                 <div className="flex items-start justify-between gap-2">
                   <div className="grid leading-tight">
@@ -112,9 +190,59 @@ export function ListingsPage({ nav }: { nav?: any }) {
                   </Badge>
                 </div>
                 <p className="text-[13px]">{n.change}</p>
+                <div className="flex flex-wrap items-center gap-2 text-[12.5px]">
+                  <span className="text-muted-foreground tabular-nums">
+                    {gallery.length} photo{gallery.length === 1 ? "" : "s"}
+                    {ps.fresh === 0 ? (
+                      " · unchanged"
+                    ) : (
+                      <>
+                        {ps.fresh < gallery.length ? ` · ${ps.fresh} new` : ""}
+                        {" · "}
+                        <span
+                          className={cn(
+                            ps.checked === ps.fresh
+                              ? "text-success"
+                              : "text-foreground"
+                          )}
+                        >
+                          {ps.checked} of {ps.fresh} checked
+                        </span>
+                      </>
+                    )}
+                    {ps.flagged.length > 0 && (
+                      <span className="text-destructive">
+                        {" · "}
+                        {ps.flagged.length} flagged
+                      </span>
+                    )}
+                  </span>
+                  <Button
+                    size="xs"
+                    variant="soft"
+                    right="approve_listing"
+                    onClick={() =>
+                      setViewing({
+                        listing: n,
+                        start: Math.max(
+                          0,
+                          gallery.findIndex((p) => p.isNew && !p.status)
+                        ),
+                      })
+                    }
+                  >
+                    <ImagesIcon />
+                    {ps.fresh === 0
+                      ? "View photos"
+                      : ps.checked
+                        ? "Review photos"
+                        : "Check photos"}
+                  </Button>
+                </div>
                 <div className="grid grid-cols-2 gap-1.5">
                   {i.map(([s, m, f]) => (
-                    <ActionButton right="approve_listing"
+                    <ActionButton
+                      right="approve_listing"
                       onClick={() => {
                         n.checks[s] = !n.checks[s]
                         refresh()
@@ -179,7 +307,7 @@ export function ListingsPage({ nav }: { nav?: any }) {
                   <Button
                     size="sm"
                     disabled={u.length > 0}
-                    onClick={() => o(n, "approved")}
+                    onClick={() => approve(n)}
                   >
                     <CheckIcon />
                     Approve
@@ -200,6 +328,14 @@ export function ListingsPage({ nav }: { nav?: any }) {
         </Card>
       )}
       <FreshnessCard />
+      {viewing && (
+        <PhotoReview
+          listing={viewing.listing}
+          start={viewing.start}
+          onClose={() => setViewing(null)}
+          onDone={(flagged) => photosDone(viewing.listing, flagged)}
+        />
+      )}
     </>
   )
 }
