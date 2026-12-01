@@ -11,7 +11,10 @@ export const metadata: Metadata = {
   title: "MyStay ID HQ",
   description:
     "Internal admin dashboard for MyStay ID and MyStay for Business.",
-  icons: { icon: "/brand-mark.png" },
+  icons: {
+    icon: "/brand/app-icon.svg",
+    apple: "/brand/apple-icon.png",
+  },
 }
 
 export const viewport: Viewport = {

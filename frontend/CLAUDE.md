@@ -76,6 +76,16 @@ fonts via `@fontsource-variable/*` (Inter, Rubik, Geist Mono).
 - Actions need the "Act on Living Scores" right (`score_actions`); use `ActionButton`, `RowMenu` or
   `useGuard` so locks and View as apply.
 
+## Brand
+
+- The logo is the supplied artwork in `public/brand/` (from the "MyStay ID logo" files): `logo.svg`
+  (chevron mark in `--brand-blue` + wordmark in ink) on light grounds, `logo-white.svg` on dark
+  ones, `mark*.svg` for the mark alone, `app-icon.svg` / `apple-icon.png` (white mark on the blue
+  tile) for the favicon.
+- Draw it only with `components/shell/brand-mark.tsx`: `BrandLogo` / `BrandSymbol` (`ground`
+  "auto" follows dark mode, "sidebar" the sidebar theme, or "light" / "dark"), `BrandTile` (app
+  icon), `BrandMark` (white mark mask). Never redraw, stretch or recolour it.
+
 ## Rules
 
 - **Tokens only.** No hex colours in components; semantic classes (`bg-card`, `bg-surface`,

@@ -50,7 +50,9 @@ Customize panel can change them live.
 | Violet · Teal · Pink · Orange · Indigo | `#7C3AED` · `#0F766E` · `#DB2777` · `#EA580C` · `#4F46E5` | `#A78BFA` · `#2DD4BF` · `#F472B6` · `#FB923C` · `#818CF8` | `--violet` … `--indigo` |
 | Charts 1–5 | `#3B82F6` `#22C55E` `#8B5CF6` `#F59E0B` `#BFDBFE` | `#60A5FA` `#4ADE80` `#A78BFA` `#FBBF24` `#1E3A8A` | `--chart-1` … `--chart-5` |
 
-Brand (app icon tile only): `--brand-sky #2CB8FF` → `--brand-blue #2B6BFF`.
+Logo: the supplied MyStay ID artwork in `public/brand/` (`logo.svg` blue and ink for light grounds,
+`logo-white.svg` for dark ones, `mark*.svg` for the chevron alone, `app-icon.svg` and
+`apple-icon.png` for the browser). Its blue is `--brand-blue #2B6BFF`.
 Customize also offers accent colours (violet, emerald, rose, orange, slate) and
 five sidebar themes (light, graphite, ocean blue, teal, midnight).
 

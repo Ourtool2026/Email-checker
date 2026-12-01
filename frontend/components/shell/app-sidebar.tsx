@@ -18,7 +18,7 @@ import {
 import { useTheme } from "next-themes"
 
 import { useAccess } from "@/components/shell/access-context"
-import { BrandTile } from "@/components/shell/brand-mark"
+import { BrandLogo, BrandSymbol } from "@/components/shell/brand-mark"
 import { navGroups, pageById } from "@/components/shell/nav"
 import { Avatar } from "@/components/hq/avatar"
 import { toast } from "@/components/hq/toast"
@@ -194,10 +194,17 @@ export function AppSidebar({
                   tooltip="MyStay ID HQ"
                   className="h-11 rounded-xl px-1.5 group-data-[collapsible=icon]:size-9! group-data-[collapsible=icon]:p-0.5! hover:bg-sidebar-accent data-[state=open]:bg-sidebar-accent"
                 >
-                  <BrandTile size={32} />
-                  <span className="grid flex-1 gap-0.5 text-left leading-tight">
-                    <span className="truncate font-brand text-[15px] font-semibold tracking-tight text-sidebar-accent-foreground">
-                      MyStay ID HQ
+                  <BrandSymbol
+                    height={12}
+                    ground="sidebar"
+                    className="hidden w-full justify-center group-data-[collapsible=icon]:flex"
+                  />
+                  <span className="grid min-w-0 flex-1 gap-1.5 pl-1 text-left leading-tight group-data-[collapsible=icon]:hidden">
+                    <span className="flex items-center gap-2">
+                      <BrandLogo height={17} ground="sidebar" />
+                      <span className="border-l border-sidebar-foreground/25 pl-2 text-[12.5px] leading-none font-semibold text-sidebar-foreground/70">
+                        HQ
+                      </span>
                     </span>
                     <span className="flex items-center gap-1.5 truncate text-[11.5px] text-sidebar-foreground/60">
                       <span
@@ -209,7 +216,7 @@ export function AppSidebar({
                       {ui.env}
                     </span>
                   </span>
-                  <ChevronsUpDownIcon className="ml-auto size-4 text-sidebar-foreground/50" />
+                  <ChevronsUpDownIcon className="ml-auto size-4 text-sidebar-foreground/50 group-data-[collapsible=icon]:hidden" />
                 </SidebarMenuButton>
               </DropdownMenuTrigger>
               <DropdownMenuContent

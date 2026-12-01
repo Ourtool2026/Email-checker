@@ -19,11 +19,13 @@
   /* HQ pages are dense operational dashboards, so the column is wider than a form app. */
   --content-max: 1480px;
 
-  /* MyStay ID brand: the app-icon gradient behind the house-and-check mark. Brand surfaces only. */
+  /* MyStay ID brand. Logo files are in public/brand (the supplied SVGs): logo = chevron mark +
+     wordmark in blue and ink, logo-white for dark grounds; mark = the chevron alone. The blue is the
+     logo's own. Brand surfaces only (app icon tiles, the logo). */
   --brand-sky: #2cb8ff;
   --brand-blue: #2b6bff;
   --brand-gradient: linear-gradient(180deg, #2cb8ff, #2b6bff);
-  --mark: url("/brand-mark.png");
+  --mark: url("/brand/mark-white.svg");
 
   /* Interface */
   --background: #f4f5f7;
@@ -195,6 +197,24 @@
 }
 [data-slot="sidebar-inner"] {
   background-image: var(--sidebar-image);
+}
+/* Logo artwork per ground: the blue-and-ink file on light grounds, the white file on dark ones.
+   "auto" follows light/dark mode; "sidebar" follows the sidebar theme. */
+.brand-art-dark {
+  display: none;
+}
+/* (Sidebar themes live on <html data-side>; the sidebar element has its own data-side="left".) */
+.dark .brand-auto.brand-art-light,
+:root.dark:is([data-side="light"], :not([data-side]))
+  .brand-sidebar.brand-art-light,
+:root[data-side]:not([data-side="light"]) .brand-sidebar.brand-art-light {
+  display: none;
+}
+.dark .brand-auto.brand-art-dark,
+:root.dark:is([data-side="light"], :not([data-side]))
+  .brand-sidebar.brand-art-dark,
+:root[data-side]:not([data-side="light"]) .brand-sidebar.brand-art-dark {
+  display: block;
 }
 
 /* Accent colour (Customize → Accent). Blue is MyStay's own. */

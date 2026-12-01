@@ -20,6 +20,7 @@ import { toast } from "@/components/hq/toast"
 import { adminTeam, getHostel, getUser, supportTickets } from "@/lib/data/core"
 import { refresh } from "@/lib/store"
 import { cn } from "@/lib/utils"
+import { BrandTile } from "@/components/shell/brand-mark"
 
 export function SupportPage({ nav }: { nav?: any }) {
   const [a, e] = useState("Open")
@@ -178,15 +179,7 @@ export function SupportPage({ nav }: { nav?: any }) {
                     />
                   )
                 ) : (
-                  <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-[#2CB8FF] to-[#2B6BFF]">
-                    <span
-                      className="size-4 bg-white"
-                      style={{
-                        WebkitMask: "var(--mark) center/contain no-repeat",
-                        mask: "var(--mark) center/contain no-repeat",
-                      }}
-                    />
-                  </span>
+                  <BrandTile size={28} className="rounded-full" />
                 )}
                 <div
                   className={cn(
